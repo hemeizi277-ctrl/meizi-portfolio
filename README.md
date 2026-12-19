@@ -1,21 +1,32 @@
 # Meizi — Video Editor & AI Video Creator Portfolio
 
-A responsive English-language portfolio website for Meizi.
+A responsive English-language portfolio for Meizi, a video editor and creative producer based in China.
 
-## Publish with GitHub Pages
+## Published sections
 
-1. Open the repository **Settings**.
-2. Select **Pages** in the left sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then click **Save**.
-5. Wait for GitHub Pages to finish publishing. The site URL should be:
-   https://hemeizi277-ctrl.github.io/meizi-portfolio/
+- Fashion product showcase — White Polo
+- E-commerce product video — Black Trousers
+- Product detail cut — Fit & Details
+- AI video production — reserved for the strongest verified AI sample
 
-## Before sharing with employers
+## Project credit
 
-- Replace the four project preview placeholders in `index.html` with real video thumbnails and links.
-- Add a working contact email to the `mailto:` link.
-- Review all project permissions and remove client-confidential material.
-- Keep the repository public if you want to use the free GitHub Pages plan.
+The three selected fashion/e-commerce projects are described as planned, shot and edited by Meizi, based on the creator's confirmation.
 
-The site currently uses illustrative visual placeholders, not actual portfolio footage.
+## English subtitle drafts
+
+English SRT files are in `subtitles/`. These are proposed editorial marketing captions, **not verified word-for-word translations** of any Chinese dialogue or on-screen copy. Check them against the original footage before burning them into a final video.
+
+## Important publishing note
+
+The current project cards use designed SVG cover artwork and written case descriptions. The original MP4/MOV video files are not hosted in this repository yet, so the cards do not play the original footage. Add video hosting links (for example, a video host with appropriate sharing permissions) before sending this portfolio to employers as finished playable work.
+
+## GitHub Pages
+
+Repository Settings → Pages → Deploy from a branch → `main` → `/(root)`.
+
+Site: https://hemeizi277-ctrl.github.io/meizi-portfolio/
+
+## Privacy and rights
+
+Only publish footage and assets you have permission to show. Avoid uploading confidential client information or private source files.
