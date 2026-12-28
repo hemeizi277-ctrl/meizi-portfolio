@@ -1,32 +1,29 @@
-# Meizi — Video Editor & AI Video Creator Portfolio
+# Meizi — Video Editor & AI Creative Producer Portfolio
 
-A responsive English-language portfolio for Meizi, a video editor and creative producer based in China.
+Public portfolio: https://hemeizi277-ctrl.github.io/meizi-portfolio/
 
-## Published sections
+## Website features
+- Responsive English-language portfolio layout.
+- Category filters for fashion, AI video, product, editing, and jewelry/beauty.
+- Clickable project preview dialogs with keyboard and backdrop dismissal.
+- Project descriptions, role, format, duration, and explicit preview status.
+- Contact link for remote project enquiries.
 
-- Fashion product showcase — White Polo
-- E-commerce product video — Black Trousers
-- Product detail cut — Fit & Details
-- AI video production — reserved for the strongest verified AI sample
+## Verified work records
+- White Polo — Fashion Product Showcase (original footage approx. 48.8 sec; concept, shooting and editing).
+- Black Trousers — Product Presentation (approx. 20.1 sec; concept, shooting and editing).
+- Black Trousers — Fit & Detail Cut (approx. 11 sec; concept, shooting and editing).
+- International Student editing showcase — selected as an editing-range example; public source link still needs to be connected.
 
-## Project credit
+## Concept work (not represented as finished video ads)
+- RED WIND — AI fashion editorial visual concept.
+- Emerald Trilogy — jewelry campaign visual concept.
+- Beauty Product Film — 3D / AI concept in development.
 
-The three selected fashion/e-commerce projects are described as planned, shot and edited by Meizi, based on the creator's confirmation.
+## Important media status
+The repository currently contains SVG cover artwork, HTML and subtitle drafts, but the original MP4/MOV files are not hosted here yet. Project cards therefore open honest preview-information dialogs rather than fake or broken video players. To enable actual playback, approved video files must be uploaded to a suitable video host or storage service and the resulting stable playback URLs connected to the project records.
 
-## English subtitle drafts
-
-English SRT files are in `subtitles/`. These are proposed editorial marketing captions, **not verified word-for-word translations** of any Chinese dialogue or on-screen copy. Check them against the original footage before burning them into a final video.
-
-## Important publishing note
-
-The current project cards use designed SVG cover artwork and written case descriptions. The original MP4/MOV video files are not hosted in this repository yet, so the cards do not play the original footage. Add video hosting links (for example, a video host with appropriate sharing permissions) before sending this portfolio to employers as finished playable work.
-
-## GitHub Pages
-
-Repository Settings → Pages → Deploy from a branch → `main` → `/(root)`.
-
-Site: https://hemeizi277-ctrl.github.io/meizi-portfolio/
+English subtitle drafts are editorial adaptations, not certified verbatim translations. Check them against the original footage before commercial publication.
 
 ## Privacy and rights
-
-Only publish footage and assets you have permission to show. Avoid uploading confidential client information or private source files.
+Only publish footage and assets you have permission to show. Do not upload confidential client information or private source files.
