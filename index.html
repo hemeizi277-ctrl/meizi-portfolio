@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html translate="no" lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Meizi — Fashion, commercial and AI-assisted video editor. Selected editing and creative production work.">
@@ -23,7 +23,7 @@ section{padding:88px 0}.section-head{display:flex;justify-content:space-between;
 </style>
 <meta name="robots" content="noindex,nofollow"><style>
 .hero-art{background:linear-gradient(0deg,#120b0b80,transparent 50%),url(films/6.jpg) 69% center/cover}.hero-art:before{display:none}.thumb{width:100%;padding:0;height:auto;aspect-ratio:16/10}.thumb img{object-position:center 29%}.thumb[data-project="3"] img{object-position:center 36%}.thumb b{position:absolute;bottom:16px;right:18px;color:white;z-index:2;font:14px monospace}.modal-media{padding:0;aspect-ratio:auto;max-height:none;min-height:150px}.modal-media video{height:65vh;max-height:65dvh}.modal-close{z-index:9}.modal-copy{padding:18px}.modal-media button{padding:12px;cursor:pointer}.hero-art .art-note{color:white;background:#1119;padding:8px}
-</style></head>
+</style><meta name="google" content="notranslate"><style>.modal-media [hidden]{display:none!important}</style></head>
 <body>
 <header class="wrap topbar" id="top"><a class="brand" href="#top">MEIZI<span>.</span></a><nav id="nav"><a href="#work">Selected Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><button class="menu" aria-label="Toggle menu" onclick="document.body.classList.toggle('nav-open')">☰</button></header>
 <main>
@@ -34,25 +34,25 @@ section{padding:88px 0}.section-head{display:flex;justify-content:space-between;
 <section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Have a project in mind?</div><h2>Let's make<br>something good.</h2><p>Based in Guangzhou. Open to full-time roles and remote projects. Written English communication is welcome.</p></div><div><a class="btn" href="mailto:1605438390@qq.com?subject=Video%20Editing%20Project%20Inquiry">Email Me ↗</a></div></div></section>
 </main>
 <div class="footer-dark"><footer class="wrap"><span>© <span id="year"></span> Meizi · Video Editor & AI Creative Producer</span><span>Guangzhou · Available locally and remotely</span></footer></div>
-<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-panel"><button class="modal-close" id="modalClose" aria-label="Close preview">×</button><div class="modal-media" id="modalMedia"></div><div class="modal-copy"><h3 id="modalTitle"></h3><p id="modalDescription"></p><div class="modal-meta" id="modalMeta"></div></div></div></div>
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-panel"><button class="modal-close" id="modalClose" aria-label="Close preview">×</button><div class="modal-media" id="modalMedia" translate="no" ><span id="progress"></span><video controls playsinline hidden></video></div><div class="modal-copy"><h3 id="modalTitle"></h3><p id="modalDescription"></p><div class="modal-meta" id="modalMeta"></div></div></div></div>
 <script>
 const modal=document.querySelector('#projectModal'),media=document.querySelector('#modalMedia'),closeBtn=document.querySelector('#modalClose');
-let controller,url,last;
-function closeModal(){controller?.abort();media.replaceChildren();if(url)URL.revokeObjectURL(url);modal.classList.remove('open');document.body.style.overflow='';last?.focus({preventScroll:true})}
+const player=media.querySelector("video"),progress=document.getElementById("progress");let controller,url,last;
+function closeModal(){controller?.abort();player.onerror=null;player.pause();player.removeAttribute("src");player.load();player.hidden=true;progress.hidden=false;progress.textContent="";if(url)URL.revokeObjectURL(url);modal.classList.remove('open');document.body.style.overflow='';last?.focus({preventScroll:true})}
 async function show(btn){
  closeModal();last=btn;controller=new AbortController();const {signal}=controller;
  const {project:id,n}=btn.dataset,card=btn.closest('article');
  document.querySelector('#modalTitle').textContent=card.querySelector('h3').textContent;
  document.querySelector('#modalDescription').textContent=card.querySelector('p').textContent;
  modal.classList.add('open');document.body.style.overflow='hidden';closeBtn.focus();
- const v=document.createElement('video');v.controls=true;v.playsInline=true;v.poster=btn.querySelector('img').src;
- function fail(){if(signal.aborted)return;let retry=document.createElement('button');retry.textContent='Unable to load film · Try again';retry.onclick=()=>show(btn);media.replaceChildren(retry)}
+ const v=player;v.controls=true;v.playsInline=true;v.poster=btn.querySelector('img').src;
+ function fail(){if(signal.aborted)return;let retry=document.createElement('button');retry.textContent='Unable to load film · Try again';retry.onclick=()=>show(btn);player.hidden=true;progress.hidden=false;progress.replaceChildren(retry)}
  v.onerror=fail;
  try{let src='films/'+id+'.mp4';
- if(+n){let done=0;media.textContent='Loading film…';let parts=await Promise.all(Array.from({length:+n},async(_,i)=>{
- const r=await fetch('films/'+id+'.part'+String(i).padStart(2,'0'),{signal});if(!r.ok)throw Error();const b=await r.blob();if(!signal.aborted)media.textContent='Loading film · '+Math.round(++done/n*100)+'%';return b}));
+ if(+n){let done=0;progress.textContent='Loading film…';let parts=await Promise.all(Array.from({length:+n},async(_,i)=>{
+ const r=await fetch('films/'+id+'.part'+String(i).padStart(2,'0'),{signal});if(!r.ok)throw Error();const b=await r.blob();if(!signal.aborted)progress.textContent='Loading film · '+Math.round(++done/n*100)+'%';return b}));
  if(signal.aborted)return;src=url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))}
- v.src=src;media.replaceChildren(v);v.play().catch(()=>{if(v.error)fail()})
+ v.src=src;progress.hidden=true;v.hidden=false;v.play().catch(()=>{if(v.error)fail()})
  }catch{fail()}
 }
 document.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>show(b));
